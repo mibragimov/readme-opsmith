@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>README Opsmith — Report</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-950 text-slate-100">
+  <div class="max-w-6xl mx-auto p-6">
+    <div class="flex items-center justify-between">
+      <a class="text-slate-300 hover:text-white underline" href="/">← New analysis</a>
+      <div class="text-slate-400 text-sm">Score is heuristic (meant to be actionable, not perfect).</div>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-4 mt-6">
+      <section class="md:col-span-2 bg-slate-900 border border-slate-700 rounded p-4">
+        <h2 class="text-xl font-semibold">Report</h2>
+
+        <div class="mt-4 flex flex-wrap gap-3">
+          <div class="bg-slate-950 border border-slate-700 rounded px-3 py-2">
+            <div class="text-xs text-slate-400">Quality score</div>
+            <div class="text-2xl font-semibold"><%= report.score %>/100</div>
+          </div>
+          <div class="bg-slate-950 border border-slate-700 rounded px-3 py-2">
+            <div class="text-xs text-slate-400">Title</div>
+            <div class="text-sm"><%= report.topTitle || '— missing H1 —' %></div>
+          </div>
+          <div class="bg-slate-950 border border-slate-700 rounded px-3 py-2">
+            <div class="text-xs text-slate-400">Word count</div>
+            <div class="text-sm"><%= report.wordCount %></div>
+          </div>
+        </div>
+
+        <div class="mt-6">
+          <h3 class="font-semibold">Missing sections</h3>
+          <% if (report.missingSections.length === 0) { %>
+            <p class="text-slate-300 mt-2">Nice — looks complete.</p>
+          <% } else { %>
+            <ul class="list-disc ml-6 mt-2 text-slate-300">
+              <% report.missingSections.forEach(s => { %>
+                <li><%= s %></li>
+              <% }) %>
+            </ul>
+          <% } %>
+        </div>
+
+        <div class="mt-6">
+          <h3 class="font-semibold">Badges detected</h3>
+          <% if (report.badgeCoverage.length === 0) { %>
+            <p class="text-slate-300 mt-2">None detected. Optional, but CI + license badges help credibility.</p>
+          <% } else { %>
+            <div class="flex flex-wrap gap-2 mt-2">
+              <% report.badgeCoverage.forEach(b => { %>
+                <span class="bg-slate-950 border border-slate-700 rounded px-2 py-1 text-sm"><%= b %></span>
+              <% }) %>
+            </div>
+          <% } %>
+        </div>
+
+        <div class="mt-6">
+          <h3 class="font-semibold">Actionable suggestions</h3>
+          <div class="mt-2 space-y-3">
+            <% report.suggestions.forEach(s => { %>
+              <div class="bg-slate-950 border border-slate-700 rounded p-3">
+                <div class="font-medium"><%= s.title %></div>
+                <div class="text-slate-300 text-sm mt-1"><%= s.detail %></div>
+              </div>
+            <% }) %>
+          </div>
+        </div>
+      </section>
+
+      <aside class="bg-slate-900 border border-slate-700 rounded p-4">
+        <h2 class="text-xl font-semibold">Starter pack</h2>
+        <p class="text-slate-300 mt-2">Download ready-to-drop files to make your repo look maintained.</p>
+
+        <form class="mt-4 space-y-3" method="post" action="/download-starter-pack.zip">
+          <input type="hidden" name="readme" value="<%= safeMarkdown.replace(/\"/g,'&quot;') %>" />
+
+          <label class="block">
+            <div class="text-sm text-slate-300">Project name</div>
+            <input name="projectName" class="w-full bg-slate-950 border border-slate-700 rounded px-3 py-2" placeholder="my-project" />
+          </label>
+
+          <label class="flex items-center gap-2">
+            <input type="checkbox" name="includeContributing" value="true" checked />
+            <span class="text-slate-300">CONTRIBUTING.md</span>
+          </label>
+          <label class="flex items-center gap-2">
+            <input type="checkbox" name="includeCodeOfConduct" value="true" checked />
+            <span class="text-slate-300">CODE_OF_CONDUCT.md</span>
+          </label>
+          <label class="flex items-center gap-2">
+            <input type="checkbox" name="includeSecurityPolicy" value="true" checked />
+            <span class="text-slate-300">SECURITY.md</span>
+          </label>
+          <label class="flex items-center gap-2">
+            <input type="checkbox" name="includeIssueTemplates" value="true" checked />
+            <span class="text-slate-300">Issue templates + PR template</span>
+          </label>
+
+          <button class="w-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold px-4 py-2 rounded" type="submit">
+            Download ZIP
+          </button>
+        </form>
+
+        <div class="mt-6 text-xs text-slate-400">
+          Tip: add <code class="text-slate-200">.github/</code> templates to improve incoming PR quality.
+        </div>
+      </aside>
+    </div>
+
+    <section class="mt-6 bg-slate-900 border border-slate-700 rounded p-4">
+      <h2 class="text-xl font-semibold">Input (sanitized)</h2>
+      <pre class="mt-2 whitespace-pre-wrap text-slate-300 bg-slate-950 border border-slate-800 rounded p-3 text-sm"><%= safeMarkdown %></pre>
+    </section>
+
+    <footer class="mt-10 text-sm text-slate-400">
+      README Opsmith — open-source friendly helper.
+    </footer>
+  </div>
+</body>
+</html>

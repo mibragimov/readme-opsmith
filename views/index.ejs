@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>README Opsmith</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-950 text-slate-100">
+  <div class="max-w-5xl mx-auto p-6">
+    <header class="mb-6">
+      <h1 class="text-3xl font-semibold">README Opsmith</h1>
+      <p class="text-slate-300 mt-2">Paste a README.md → get a quality score + actionable fixes → download an OSS starter pack (CONTRIBUTING / SECURITY / templates).</p>
+    </header>
+
+    <% if (typeof error === 'string') { %>
+      <div class="bg-red-950/50 border border-red-900 text-red-200 p-3 rounded mb-4"><%= error %></div>
+    <% } %>
+
+    <form method="post" action="/analyze" class="space-y-4">
+      <div class="flex items-center justify-between">
+        <label class="font-medium">README markdown</label>
+        <button type="button" id="loadSample" class="text-sm text-slate-300 hover:text-white underline">Load sample</button>
+      </div>
+      <textarea id="readme" name="readme" class="w-full h-[420px] bg-slate-900 border border-slate-700 rounded p-3 font-mono text-sm" placeholder="# MyProject\n..."> </textarea>
+
+      <div class="flex gap-3">
+        <button class="bg-indigo-500 hover:bg-indigo-400 text-white font-semibold px-4 py-2 rounded" type="submit">Analyze</button>
+        <a class="text-slate-300 underline self-center" href="https://github.com" target="_blank" rel="noreferrer">Why this matters</a>
+      </div>
+    </form>
+
+    <footer class="mt-10 text-sm text-slate-400">
+      Built for OSS maintainers who want “portfolio-grade” repos.
+    </footer>
+  </div>
+
+  <script>
+    const sample = <%- JSON.stringify(sample) %>;
+    document.getElementById('loadSample').addEventListener('click', () => {
+      document.getElementById('readme').value = sample;
+    });
+  </script>
+</body>
+</html>

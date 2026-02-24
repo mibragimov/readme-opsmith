@@ -1,0 +1,30 @@
+{
+  "name": "readme-opsmith",
+  "version": "1.0.0",
+  "description": "Analyze a README.md and generate an open-source starter pack (CONTRIBUTING, SECURITY, issue templates).",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "dev": "nodemon server.js",
+    "start": "node server.js"
+  },
+  "keywords": [
+    "readme",
+    "oss",
+    "open-source",
+    "templates",
+    "lint"
+  ],
+  "author": "Muhammad Ibragimov",
+  "license": "MIT",
+  "dependencies": {
+    "ejs": "^4.0.1",
+    "express": "^5.2.1",
+    "jszip": "^3.10.1",
+    "marked": "^17.0.3",
+    "sanitize-html": "^2.17.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}
